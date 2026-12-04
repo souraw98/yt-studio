@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Monetize Studio — Fast-Launch Workflow</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">▶</span>
+      <div>
+        <h1>YT Monetize Studio</h1>
+        <p class="subtitle">Niche → Viral Outliers → Hook Lab → Title/Thumb → Plan → AI Video → Post</p>
+      </div>
+    </div>
+    <div class="active-niche-pill" id="activeNichePill">
+      Niche: <strong id="activeNicheLabel">AI Tools &amp; Workflow Automation</strong>
+    </div>
+  </header>
+
+  <nav class="stepper" role="tablist">
+    <button class="step-btn active" data-tab="niche">1. Niche &amp; RPM</button>
+    <button class="step-btn" data-tab="viral">2. Viral Outliers</button>
+    <button class="step-btn" data-tab="hooks">3. Hook Lab</button>
+    <button class="step-btn" data-tab="package">4. Title &amp; Thumb</button>
+    <button class="step-btn" data-tab="plan">5. Launch Plan</button>
+    <button class="step-btn" data-tab="video">6. AI Video Studio</button>
+    <button class="step-btn" data-tab="publish">7. SEO &amp; Post</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: NICHE & MONETIZATION -->
+    <section class="panel active" id="tab-niche">
+      <div class="panel-header">
+        <h2>Pick a Fast-Monetization Niche</h2>
+        <p>Compare speed-to-YPP (1,000 subs + 4,000 watch hours) against advertiser RPM and affiliate leverage.</p>
+      </div>
+      <div class="niche-grid" id="nicheGrid"></div>
+    </section>
+
+    <!-- TAB 2: VIRAL OUTLIERS -->
+    <section class="panel" id="tab-viral">
+      <div class="panel-header">
+        <h2>Viral Outlier Finder (<code>yt-viral</code>)</h2>
+        <p>Ranks videos by <strong>multiple over each channel's own median</strong> (requires ≥ 4 videos per channel) and matches titles against 21 hook formulas.</p>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <button class="btn primary" id="loadSampleBtn">Load Active Niche Sample</button>
+          <div class="inline-group">
+            <label for="minMultiple">Min Multiple:</label>
+            <input type="number" id="minMultiple" value="1.5" step="0.5" min="1" max="20" />
+          </div>
+          <button class="btn accent" id="analyzeViralBtn">Run Outlier Analysis</button>
+        </div>
+
+        <div class="collect-row" id="collectRow">
+          <input type="url" id="channelUrlInput" placeholder="Optional: https://www.youtube.com/@ChannelHandle/videos" />
+          <button class="btn" id="collectChannelBtn">Fetch via yt-dlp</button>
+          <span class="hint" id="ytdlpStatus"></span>
+        </div>
+
+        <label class="field-label" for="viralJsonInput">Channel Videos JSON (<code>[{"channel","title","views","duration","url"}, ...]</code>)</label>
+        <textarea id="viralJsonInput" rows="7" spellcheck="false"></textarea>
+      </div>
+
+      <div id="viralResults" class="results-area"></div>
+    </section>
+
+    <!-- TAB 3: HOOK LAB -->
+    <section class="panel" id="tab-hooks">
+      <div class="panel-header">
+        <h2>Hook Lab (<code>yt-script</code>)</h2>
+        <p>Score your first 15 seconds across Specificity, Address, Stakes, Curiosity, and Brevity (weakest-link weighted).</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <label class="field-label" for="hookInput">Spoken Opening Hook (aim for 9–24 words)</label>
+          <textarea id="hookInput" rows="4" placeholder="e.g. Why are you still wasting 4 hours every week on manual invoices until you try this 3-step AI setup?"></textarea>
+          <div class="toolbar">
+            <button class="btn accent" id="scoreHookBtn">Score Hook</button>
+            <button class="btn" id="sampleHookBtn">Try Example</button>
+          </div>
+          <div id="hookResult" class="results-area"></div>
+        </div>
+
+        <div class="card">
+          <h3>21 Proven Hook Formulas</h3>
+          <p class="hint">Click any formula to see its structure and drop a starter into the Hook Lab.</p>
+          <div id="formulaList" class="formula-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TITLE & THUMBNAIL LINTER -->
+    <section class="panel" id="tab-package">
+      <div class="panel-header">
+        <h2>Title &amp; Thumbnail Pairing Linter (<code>yt-package</code>)</h2>
+        <p>Check desktop (60-char) &amp; mobile (40-char) truncation, vague words, concrete figures, and title-vs-thumbnail duplication.</p>
+      </div>
+
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="titleInput">Video Title</label>
+            <input type="text" id="titleInput" placeholder="e.g. I Automated 80% of My Client Work with 3 Free AI Tools" />
+          </div>
+          <div>
+            <label class="field-label" for="thumbInput">Thumbnail Text (max 3–4 words, no repeats)</label>
+            <input type="text" id="thumbInput" placeholder="e.g. ZERO MANUAL WORK" />
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn accent" id="lintTitleBtn">Lint Pairing</button>
+        </div>
+        <div id="titleResult" class="results-area"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: WEEKLY LAUNCH PLAN -->
+    <section class="panel" id="tab-plan">
+      <div class="panel-header">
+        <h2>Weekly Launch Plan (<code>yt-plan</code>)</h2>
+        <p>1 Anchor video + 1 Cheap upload + 3 Shorts clipped from the Anchor — sized to your actual weekly hours.</p>
+      </div>
+
+      <div class="card">
+        <div class="grid-3">
+          <div>
+            <label class="field-label" for="planHours">Weekly Hours Available</label>
+            <input type="number" id="planHours" value="10" min="2" max="60" />
+          </div>
+          <div>
+            <label class="field-label" for="planDay">Best Anchor Publish Day</label>
+            <select id="planDay">
+              <option>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option selected>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="planHalfMade">Already Half-Made / Cheap Source</label>
+            <input type="text" id="planHalfMade" placeholder="e.g. Screen-recording of n8n workflow" />
+          </div>
+        </div>
+        <label class="field-label" for="planAnchorTitle">Anchor Working Title</label>
+        <input type="text" id="planAnchorTitle" placeholder="Auto-filled from Title Linter or enter your anchor idea" />
+        <div class="toolbar">
+          <button class="btn accent" id="generatePlanBtn">Generate Launch Plan</button>
+          <button class="btn" id="copyPlanBtn">Copy Markdown</button>
+        </div>
+        <div id="planResult" class="results-area"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: AI VIDEO STUDIO -->
+    <section class="panel" id="tab-video">
+      <div class="panel-header">
+        <h2>AI Video Studio (<code>ffmpeg</code> + Voiceover + Captions)</h2>
+        <p>Auto-build scenes from your hook &amp; title, edit the narration, choose 16:9 or 9:16 Shorts, and render a real <code>.mp4</code> + thumbnail.</p>
+      </div>
+
+      <div class="card">
+        <div class="grid-3">
+          <div>
+            <label class="field-label" for="videoAspect">Format</label>
+            <select id="videoAspect">
+              <option value="16:9" selected>16:9 Long-form (1920x1080)</option>
+              <option value="9:16">9:16 YouTube Shorts (1080x1920)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="ttsProvider">Voiceover Engine</label>
+            <select id="ttsProvider">
+              <option value="auto" selected>Auto (edge-tts or timed silent)</option>
+              <option value="openai">OpenAI TTS (tts-1)</option>
+              <option value="elevenlabs">ElevenLabs TTS</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="ttsApiKey">TTS API Key (optional)</label>
+            <input type="text" id="ttsApiKey" placeholder="sk-... or ElevenLabs key" />
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn primary" id="buildScriptBtn">Generate Scenes from Hook &amp; Title</button>
+          <button class="btn accent" id="renderVideoBtn">Render MP4 + Thumbnail</button>
+        </div>
+
+        <div id="scenesContainer" class="scenes-list"></div>
+        <div id="renderResult" class="results-area"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: SEO & POST TO YOUTUBE -->
+    <section class="panel" id="tab-publish">
+      <div class="panel-header">
+        <h2>SEO &amp; Post to YouTube</h2>
+        <p>Review auto-generated description, chapters, and tags, then upload directly via YouTube Data API v3 or download the upload-ready bundle.</p>
+      </div>
+
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="pubTitle">Final YouTube Title</label>
+            <input type="text" id="pubTitle" placeholder="Video title" />
+          </div>
+          <div>
+            <label class="field-label" for="pubPrivacy">Visibility</label>
+            <select id="pubPrivacy">
+              <option value="private" selected>Private (recommended for review)</option>
+              <option value="unlisted">Unlisted</option>
+              <option value="public">Public</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="field-label" for="pubDesc">Description &amp; Chapters</label>
+        <textarea id="pubDesc" rows="7"></textarea>
+
+        <label class="field-label" for="pubTags">Tags (comma-separated)</label>
+        <input type="text" id="pubTags" />
+
+        <div class="toolbar">
+          <button class="btn accent" id="publishYtBtn">Post to YouTube</button>
+        </div>
+
+        <div id="publishResult" class="results-area"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

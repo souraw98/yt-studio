@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+output/
+client_secrets.json
+youtube_token.json
+.DS_Store
